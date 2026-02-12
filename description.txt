@@ -1,0 +1,10 @@
+This project implements a real-time 3D hand tracking system using computer vision and motion filtering techniques. 
+The webcam feed is processed using Google MediaPipe, which detects hand landmarks and provides precise wrist and fingertip coordinates for each frame. 
+These landmark positions are used to estimate the hand’s location in three-dimensional space (X, Y, Z).
+The system assumes an average real-world hand length and uses camera focal length approximation to convert pixel measurements into centimeter-scale depth values.
+To reduce jitter and noise caused by rapid movement or camera fluctuations, a Kalman Filter is applied.
+The filter predicts the hand’s next position based on velocity and corrects it using the actual measured coordinates. 
+This prediction-correction cycle produces smooth and stable tracking, improving accuracy for motion analysis.
+Helper functions calculate Euclidean distance, convert pixel positions into centimeters, and estimate depth using geometric relationships. 
+The application continuously updates and displays both the measured and predicted positions on screen, allowing real-time visualization of tracking performance.
+Overall, the system demonstrates how computer vision, mathematical modeling, and filtering algorithms can be combined to create stable hand motion tracking suitable for interactive systems, augmented reality, gesture recognition, and human-computer interaction research.
